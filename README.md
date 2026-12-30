@@ -78,7 +78,7 @@ A zero-duration echo measurement indicates a timeout, not an object at zero dist
 2. Select **Arduino Uno** and the connected USB port.
 3. Upload the sketch and open Serial Monitor at **9600 baud**.
 
-The archived sketch was reconstructed from session notes; it has not been compared against the exact firmware uploaded during the session. It uses a 10 cm activation threshold and a 12 cm release threshold, commanding 90° and 0° respectively. Between the thresholds, or if the echo times out, the previous command is retained.
+The archived sketch is the original Arduino IDE file saved during the lab session. Its contents are preserved unchanged. It uses a 10 cm activation threshold and a 12 cm release threshold, commanding 90° and 0° respectively. Between the thresholds, or if the echo times out, the previous command is retained.
 
 ## Verification
 

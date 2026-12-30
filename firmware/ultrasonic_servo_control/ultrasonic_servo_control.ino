@@ -2,43 +2,35 @@
 
 Servo motor;
 
-const int trigPin = 7;
-const int echoPin = 6;
-const int ledPin = 10;
-const int servoPin = 9;
-
 void setup() {
-  pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);
-  pinMode(ledPin, OUTPUT);
+  pinMode(7, OUTPUT);
+  pinMode(6, INPUT);
+  pinMode(10, OUTPUT);
 
-  motor.attach(servoPin);
+  motor.attach(9);
   motor.write(0);
 
   Serial.begin(9600);
 }
 
 void loop() {
-  digitalWrite(trigPin, LOW);
+  digitalWrite(7, LOW);
   delayMicroseconds(2);
-  digitalWrite(trigPin, HIGH);
+  digitalWrite(7, HIGH);
   delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
+  digitalWrite(7, LOW);
 
-  unsigned long duration = pulseIn(echoPin, HIGH, 30000);
+  unsigned long duration = pulseIn(6, HIGH, 30000);
   float distance = duration * 0.0343 / 2.0;
 
-  // A zero duration indicates an echo timeout, not a zero-distance target.
   Serial.println(distance);
 
-  // Preserve the last command between thresholds or on a timeout.
-  // This is the reconstructed behavior; timeout response was not verified.
   if (duration > 0 && distance <= 10) {
     motor.write(90);
-    digitalWrite(ledPin, HIGH);
+    digitalWrite(10, HIGH);
   } else if (duration > 0 && distance >= 12) {
     motor.write(0);
-    digitalWrite(ledPin, LOW);
+    digitalWrite(10, LOW);
   }
 
   delay(100);

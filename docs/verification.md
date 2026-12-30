@@ -19,7 +19,7 @@ Location: Fab Lab Heliópolis, São Paulo.
 | T11 | Measurement accuracy against physical reference | No measurements recorded | Not verified |
 | T12 | Startup, timeout and disconnected sensor behavior | No physical test result recorded | Not verified |
 
-Observations are based on the session account. No calibrated measurements, test-cycle counts, or reliability statistics were recorded. The photographs and video can supplement this record after review.
+Observations are based on the session account. No calibrated measurements, test-cycle counts, or reliability statistics were recorded. The photographs and recordings document the bench setup and observed behavior. The original Arduino IDE sketch is archived in the repository without code changes.
 
 ## Next verification session
 
@@ -28,6 +28,5 @@ Observations are based on the session account. No calibrated measurements, test-
 3. Repeat 20 approach/withdrawal cycles and record every failure.
 4. Verify startup, sensor timeout, disconnection and recovery with a suitable supply and supervision.
 5. Check supply voltage and peak-current margin during servo motion; record instrument settings and results.
-6. Confirm the exact original sketch or replace the reconstruction with the actual saved file.
 
 Do not infer an individual failed LED component from simultaneous substitution. Do not infer industrial or safety-rated reliability from a single successful demonstration.

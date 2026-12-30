@@ -14,7 +14,7 @@
 
 ![Arduino pin headers](../media/arduino-wiring.jpg)
 
-The photograph records the lab arrangement. The intended mapping in the reconstructed sketch is D7 (TRIG), D6 (ECHO), D9 (servo signal) and D10 (LED).
+The photograph records the lab arrangement. The pin mapping in the saved sketch is D7 (TRIG), D6 (ECHO), D9 (servo signal) and D10 (LED).
 
 ```text
 Arduino Uno                         HC-SR04
