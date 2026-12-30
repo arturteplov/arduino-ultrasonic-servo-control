@@ -37,8 +37,4 @@ Arduino GND ─────────────── LED cathode
 
 ## Power configuration
 
-The lab used the Arduino USB-powered 5 V connection to distribute power through a breadboard. Peak servo current and supply margin were not measured.
-
-For reproduction, use a regulated 5 V servo supply rated for the actual motor's peak current; connect its ground to Arduino GND. Do not connect the external supply positive terminal to the USB-powered Arduino's 5 V pin. Disconnect power before changing connections.
-
-The LED resistor value was not recorded. Select an appropriate current-limiting resistor based on the LED characteristics and verify its value.
+The prototype uses USB-supplied 5 V power. For sustained operation, use a separate regulated 5 V servo supply sized for peak current, with a common ground. Keep the external supply's positive output separate from the Arduino USB 5 V rail. Disconnect power before changing connections. The LED requires an appropriately rated current-limiting resistor.

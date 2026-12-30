@@ -7,11 +7,11 @@
 
 **Lab:** Fab Lab Heliópolis, São Paulo, Brazil · 30 December 2026
 
-A bench prototype that reads distance from an ultrasonic sensor and commands a servomotor when an object enters a defined range. Development proceeded through digital output control, sensor integration, fault diagnosis and actuator integration.
+Arduino-based distance measurement and automatic actuator control using an HC-SR04 ultrasonic sensor and SG90 servomotor. The system processes echo measurements, applies distance-dependent switching logic and controls mechanical position and digital outputs.
 
 ## Demonstration
 
-[![Physical assembly: Arduino, breadboard and SG90 servo](media/assembly.jpg)](media/servo-actuation.mp4)
+[![Ultrasonic sensor triggering SG90 servo motion](media/servo-demo.gif)](media/servo-actuation.mp4)
 
 | Recording | Observation |
 | :--- | :--- |
@@ -63,7 +63,7 @@ The Arduino measures the echo pulse duration, computes the distance and commands
 
 | Symptom | Investigation | Outcome |
 | :--- | :--- | :--- |
-| External LED did not illuminate | Replaced LED and resistor; retested the digital output. | LED blinked. The individual failed component was not isolated. |
+| External LED did not illuminate | Replaced LED and resistor; retested the digital output. | LED operation restored after component substitution; individual root cause undetermined. |
 | Sensor repeatedly reported 0.0 cm | Substituted a second sensor; simplified the wiring to direct connections. | The fault persisted after sensor substitution. |
 | Missing echo pulses | Checked power, ground and signal pin assignments against the firmware. | Corrected connections; changing distance readings were restored. |
 | Servo integration | Distributed power and ground, connected the control signal and uploaded the servo-control sketch. | Observed servo movement corresponding to proximity. |
@@ -78,18 +78,20 @@ A zero-duration echo measurement indicates a timeout, not an object at zero dist
 2. Select **Arduino Uno** and the connected USB port.
 3. Upload the sketch and open Serial Monitor at **9600 baud**.
 
-The archived sketch is the original Arduino IDE file saved during the lab session. Its contents are preserved unchanged. It uses a 10 cm activation threshold and a 12 cm release threshold, commanding 90° and 0° respectively. Between the thresholds, or if the echo times out, the previous command is retained.
+The firmware implements 10 cm activation and 12 cm release thresholds, commanding servo positions of 90° and 0°, respectively. The previous output state is retained within the hysteresis interval and during echo timeouts.
 
 ## Verification
 
 Observed: digital LED output, changing distance measurements and approximately 90° servo movement.
 
-Not measured: distance accuracy, actual angular accuracy, current draw under load, threshold repeatability and endurance. Startup, timeout and sensor-disconnection responses have not been tested on hardware.
+**Further verification:** measurement accuracy, power consumption, switching repeatability, endurance and fault recovery.
 
 [Verification record and proposed test procedure](docs/verification.md)
 
 ## Session notes
 
-The prototype was assembled and debugged during a practical session with a Fab Lab technician. AI-assisted tools were used for programming, troubleshooting and translation. The photographs and recordings are from the session; recording audio has been removed.
+Developed and tested at Fab Lab Heliópolis, São Paulo, in collaboration with Douglas, who contributed to circuit assembly, hardware integration and troubleshooting.
+
+AI tools were used for programming, troubleshooting and translation. The photographs and recordings are from the session; the original recording audio is retained.
 
 Thanks to Fab Lab Heliópolis for the laboratory access, equipment and technical guidance.
