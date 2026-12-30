@@ -1,3 +1,11 @@
+
+
+https://github.com/user-attachments/assets/e4d45a0a-e5a8-46cd-8d24-b20eed447e45
+
+
+
+https://github.com/user-attachments/assets/d88a4629-8731-48d1-bf9b-9f0fc8aa0824
+
 # Arduino Uno — Ultrasonic Distance Sensing and Servo Control
 
 ![Arduino Uno](https://img.shields.io/badge/Arduino-Uno-00878F?logo=arduino&logoColor=white)
