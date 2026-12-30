@@ -1,11 +1,3 @@
-
-
-https://github.com/user-attachments/assets/e4d45a0a-e5a8-46cd-8d24-b20eed447e45
-
-
-
-https://github.com/user-attachments/assets/d88a4629-8731-48d1-bf9b-9f0fc8aa0824
-
 # Arduino Uno — Ultrasonic Distance Sensing and Servo Control
 
 ![Arduino Uno](https://img.shields.io/badge/Arduino-Uno-00878F?logo=arduino&logoColor=white)
@@ -19,12 +11,15 @@ Arduino-based distance measurement and automatic actuator control using an HC-SR
 
 ## Demonstration
 
-[![Ultrasonic sensor triggering SG90 servo motion](media/servo-demo.gif)](media/servo-actuation.mp4)
+![Ultrasonic sensor triggering SG90 servo motion](media/servo-demo.gif)
 
-| Recording | Observation |
-| :--- | :--- |
-| [Ultrasonic sensing](media/ultrasonic-sensing.mp4) | Distance readings change in the Arduino Serial Monitor. |
-| [Servo actuation](media/servo-actuation.mp4) | The microservo responds to an object approaching the sensor. |
+The recordings show changing distance measurements in the Arduino Serial Monitor and servo actuation in response to proximity.
+
+https://github.com/user-attachments/assets/e4d45a0a-e5a8-46cd-8d24-b20eed447e45
+
+https://github.com/user-attachments/assets/d88a4629-8731-48d1-bf9b-9f0fc8aa0824
+
+[Download ultrasonic sensing (MP4)](media/ultrasonic-sensing.mp4?raw=true) · [Download servo actuation (MP4)](media/servo-actuation.mp4?raw=true)
 
 ## System architecture
 
@@ -100,6 +95,6 @@ Observed: digital LED output, changing distance measurements and approximately 9
 
 Developed and tested at Fab Lab Heliópolis, São Paulo, in collaboration with Douglas, who contributed to circuit assembly, hardware integration and troubleshooting.
 
-AI tools were used for programming, troubleshooting and translation. The photographs and recordings are from the session; the original recording audio is retained.
+AI tools were used for programming, troubleshooting and translation.
 
 Thanks to Fab Lab Heliópolis for the laboratory access, equipment and technical guidance.
