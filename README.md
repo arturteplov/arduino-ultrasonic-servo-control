@@ -106,23 +106,7 @@ flowchart LR
 
 ### Physical and computational sequence
 
-```mermaid
-flowchart TD
-    AC["<b>ACOUSTICS</b><br/>Ultrasonic propagation and reflection<br/>40 kHz (nominal) · v ≈ 343 m/s"]
-    TR["<b>PIEZOELECTRIC TRANSDUCTION</b><br/>Reflected sound → electrical signal<br/>HC-SR04 digital ECHO pulse"]
-    CP["<b>COMPUTATION</b><br/>Time-of-flight calculation<br/>d = vt / 2"]
-    CT["<b>CONTROL LOGIC</b><br/>d ≤ 10 cm → 90° · d ≥ 12 cm → 0°<br/>Between thresholds or timeout → retain previous command"]
-    EM["<b>ELECTROMECHANICS</b><br/>SG90 servo positioning<br/>Electrical energy → mechanical rotation"]
-    AC --> TR --> CP --> CT --> EM
-    classDef acoustic fill:#dceef5,stroke:#367888,color:#173746,stroke-width:1.2px
-    classDef compute fill:#d7ece9,stroke:#00878f,color:#163b3d,stroke-width:1.2px
-    classDef control fill:#dedff6,stroke:#7775b9,color:#3f3c77,stroke-width:1.2px
-    classDef motion fill:#fff0d5,stroke:#ad7e32,color:#563d18,stroke-width:1.2px
-    class AC,TR acoustic
-    class CP compute
-    class CT control
-    class EM motion
-```
+![Physical and computational sequence: ultrasonic propagation, echo signal acquisition, distance calculation, hysteresis and servo positioning](docs/physical-control-sequence.svg)
 
 ## Hardware configuration
 

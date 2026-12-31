@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="540" viewBox="0 0 680 540" role="img" aria-labelledby="title desc">
+  <title id="title">Physical and computational sequence</title>
+  <desc id="desc">Ultrasonic propagation, piezoelectric transduction, computation, control logic and electromechanical actuation.</desc>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <g>
+      <rect x="30" y="10" width="620" height="80" rx="9" fill="#dceef5" stroke="#367888" stroke-width="1.5"/>
+      <text x="340" y="31" font-size="13" letter-spacing="0.7" font-weight="700" fill="#173746">ACOUSTICS</text>
+      <text x="340" y="53" font-size="17" font-weight="600" fill="#173746">Ultrasonic propagation and reflection</text>
+      <text x="340" y="74" font-size="15" fill="#173746">40 kHz (nominal) · v ≈ 343 m/s</text>
+    </g>
+    <path d="M340 90 V112" stroke="#888888" stroke-width="1.8" fill="none"/>
+    <path d="M335 110 L340 117 L345 110" fill="#888888"/>
+    <g>
+      <rect x="30" y="120" width="620" height="80" rx="9" fill="#dceef5" stroke="#367888" stroke-width="1.5"/>
+      <text x="340" y="141" font-size="13" letter-spacing="0.7" font-weight="700" fill="#173746">PIEZOELECTRIC TRANSDUCTION</text>
+      <text x="340" y="163" font-size="17" font-weight="600" fill="#173746">Reflected sound → electrical signal</text>
+      <text x="340" y="184" font-size="15" fill="#173746">HC-SR04 digital ECHO pulse</text>
+    </g>
+    <path d="M340 200 V222" stroke="#888888" stroke-width="1.8" fill="none"/>
+    <path d="M335 220 L340 227 L345 220" fill="#888888"/>
+    <g>
+      <rect x="30" y="230" width="620" height="80" rx="9" fill="#d7ece9" stroke="#00878f" stroke-width="1.5"/>
+      <text x="340" y="251" font-size="13" letter-spacing="0.7" font-weight="700" fill="#163b3d">COMPUTATION</text>
+      <text x="340" y="273" font-size="17" font-weight="600" fill="#163b3d">Time-of-flight calculation</text>
+      <text x="340" y="294" font-size="15" fill="#163b3d">d = vt / 2</text>
+    </g>
+    <path d="M340 310 V332" stroke="#888888" stroke-width="1.8" fill="none"/>
+    <path d="M335 330 L340 337 L345 330" fill="#888888"/>
+    <g>
+      <rect x="30" y="340" width="620" height="80" rx="9" fill="#dedff6" stroke="#7775b9" stroke-width="1.5"/>
+      <text x="340" y="361" font-size="13" letter-spacing="0.7" font-weight="700" fill="#3f3c77">CONTROL LOGIC</text>
+      <text x="340" y="383" font-size="17" font-weight="600" fill="#3f3c77">d ≤ 10 cm → 90°    ·    d ≥ 12 cm → 0°</text>
+      <text x="340" y="404" font-size="15" fill="#3f3c77">Between thresholds or timeout → retain previous command</text>
+    </g>
+    <path d="M340 420 V442" stroke="#888888" stroke-width="1.8" fill="none"/>
+    <path d="M335 440 L340 447 L345 440" fill="#888888"/>
+    <g>
+      <rect x="30" y="450" width="620" height="80" rx="9" fill="#fff0d5" stroke="#ad7e32" stroke-width="1.5"/>
+      <text x="340" y="471" font-size="13" letter-spacing="0.7" font-weight="700" fill="#563d18">ELECTROMECHANICS</text>
+      <text x="340" y="493" font-size="17" font-weight="600" fill="#563d18">SG90 servo positioning</text>
+      <text x="340" y="514" font-size="15" fill="#563d18">Electrical energy → mechanical rotation</text>
+    </g>
+  </g>
+</svg>
