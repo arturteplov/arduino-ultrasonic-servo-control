@@ -7,7 +7,7 @@
 
 **Lab:** Fab Lab Heliópolis, São Paulo, Brazil · 30 December 2026
 
-Arduino-based distance measurement and automatic actuator control using an HC-SR04 ultrasonic sensor and SG90 servomotor. The system processes echo measurements, applies distance-dependent switching logic and controls mechanical position and digital outputs.
+Arduino-based distance measurement and automatic actuator control using an HC-SR04 ultrasonic sensor and SG90 servomotor.
 
 ## Demonstration
 
@@ -19,7 +19,7 @@ https://github.com/user-attachments/assets/d88a4629-8731-48d1-bf9b-9f0fc8aa0824
 
 The initial configuration consists of an Arduino Uno and an HC-SR04 ultrasonic sensor, without a connected servomotor.
 
-Arduino sends a 10 µs trigger pulse to the sensor. A piezoelectric transducer converts electrical excitation into ultrasonic waves. These waves propagate through the air, reflect from an object and return to the receiving transducer, which converts mechanical vibrations into an electrical signal.
+Arduino sends a 10 µs trigger pulse. The HC-SR04 transmits ultrasonic waves using a piezoelectric transducer; a receiving transducer converts the reflected waves into an electrical signal.
 
 Distance is calculated from the round-trip propagation time:
 
@@ -37,7 +37,7 @@ Here, $d$ is distance, $v$ is the speed of sound (approximately 343 m/s at room 
 | 20 cm | 1,166 µs |
 | 100 cm | 5,831 µs |
 
-The table contains theoretical values calculated using the assumed speed of sound. The Arduino converts the measured duration in microseconds to centimetres and sends the result to the Serial Monitor at 9600 baud.
+The table gives calculated rather than measured values. Arduino outputs measured distances to the Serial Monitor at 9600 baud.
 
 [Download ultrasonic sensing (MP4)](media/ultrasonic-sensing.mp4?raw=true)
 
@@ -63,17 +63,7 @@ The resulting hysteresis interval is
 
 This reduces repeated switching when measurements fluctuate near the activation threshold. The firmware commands the LED on or off at the respective thresholds and retains the previous output state during an echo timeout.
 
-The servomotor converts electrical energy into mechanical rotation through electromagnetic interaction. Under a simplified motor and gear-train model, motor torque is proportional to current, and gear reduction increases output torque:
-
-```math
-\tau_m=k_t I_m
-```
-
-```math
-\tau_{\mathrm{out}}\approx\eta G\tau_m
-```
-
-Here, $k_t$ is the motor torque constant, $I_m$ is motor current, $G$ is the gear reduction ratio, and $\eta$ is transmission efficiency. An internal position-feedback mechanism regulates the shaft position.
+The SG90 uses an electric motor, reduction gears and internal position feedback to move the output shaft toward the commanded angle.
 
 The commanded angular displacement between the two positions is
 
@@ -87,7 +77,7 @@ The nominal electrical supply is 5 V. Input power is
 P_{\mathrm{in}}=VI_{\mathrm{in}}=5I_{\mathrm{in}}.
 ```
 
-Motor current, actual output torque and angular accuracy were not measured.
+Supply current and angular accuracy were not measured.
 
 [Download servo actuation (MP4)](media/servo-actuation.mp4?raw=true)
 
@@ -111,25 +101,17 @@ flowchart LR
 ### Physical and computational sequence
 
 ```text
-Electrical excitation
-         ↓
-Piezoelectric transduction
-         ↓
-Acoustic wave propagation
-         ↓
-Reflection and echo detection
+Ultrasonic transmission and echo detection
          ↓
 Electrical signal acquisition
          ↓
-Distance computation
+Distance calculation
          ↓
 Threshold-based control logic
          ↓
-Electromagnetic torque generation
+Servo position command
          ↓
-Gear transmission
-         ↓
-Mechanical angular displacement
+Mechanical rotation
 ```
 
 ## Hardware configuration
@@ -146,7 +128,7 @@ Mechanical angular displacement
 | External LED | D10 through a current-limiting resistor; cathode to GND |
 | Serial communication | USB, 9600 baud |
 
-[Hardware photographs and power notes](docs/hardware.md)
+[Hardware photographs, power notes and motor model](docs/hardware.md)
 
 ## Integration and fault diagnosis
 

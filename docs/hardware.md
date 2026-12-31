@@ -38,3 +38,19 @@ Arduino GND ─────────────── LED cathode
 ## Power configuration
 
 The prototype uses USB-supplied 5 V power. For sustained operation, use a separate regulated 5 V servo supply sized for peak current, with a common ground. Keep the external supply's positive output separate from the Arduino USB 5 V rail. Disconnect power before changing connections. The LED requires an appropriately rated current-limiting resistor.
+
+## SG90 motor and gear-train model
+
+The servomotor converts electrical energy into mechanical rotation through electromagnetic interaction. Under a simplified motor and gear-train model, motor torque is proportional to current, and gear reduction increases output torque:
+
+```math
+\tau_m=k_t I_m
+```
+
+```math
+\tau_{\mathrm{out}}\approx\eta G\tau_m
+```
+
+Here, $k_t$ is the motor torque constant, $I_m$ is motor current, $G$ is the gear reduction ratio, and $\eta$ is transmission efficiency. An internal position-feedback mechanism regulates the shaft position.
+
+This simplified model describes the actuator's physical principles. Motor current, torque constant, gear ratio, transmission efficiency and output torque were not measured during the lab session.
