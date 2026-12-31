@@ -117,10 +117,12 @@ flowchart LR
 | HC-SR04 TRIG | D7 |
 | HC-SR04 ECHO | D6 |
 | SG90 signal (orange) | D9 |
-| SG90 power (red) | Regulated 5 V supply |
+| SG90 power (red) | Arduino USB-supplied 5 V (lab configuration) |
 | SG90 ground (brown) | Shared GND |
 | External LED | D10 through a current-limiting resistor; cathode to GND |
 | Serial communication | USB, 9600 baud |
+
+For sustained operation, use a separate regulated 5 V servo supply sized for peak current, with a common ground.
 
 [Hardware photographs, power notes and motor model](docs/hardware.md)
 
@@ -132,7 +134,7 @@ flowchart LR
 | Sensor repeatedly reported 0.0 cm | Substituted a second sensor; checked jumper connections against firmware pin assignments. | Sensor replacement did not resolve the issue. Correcting the jumper connections restored distance measurements. |
 | Servo integration | Distributed power and ground, connected the control signal and uploaded the servo-control sketch. | Observed servo movement corresponding to proximity. |
 
-`pulseIn()` returns `0` if no complete echo pulse is detected within 30 ms. This is a timeout, not a measurement of 0 cm. The firmware's `duration > 0` condition prevents a timeout from triggering the 90° servo command.
+With a configured timeout of 30 ms, `pulseIn()` returns `0` if no complete echo pulse is received. The `duration > 0` condition excludes timed-out measurements from actuator-control decisions, retaining the previous servo and LED states.
 
 ## Firmware
 

@@ -16,6 +16,8 @@
 
 The photograph records the lab arrangement. The pin mapping in the saved sketch is D7 (TRIG), D6 (ECHO), D9 (servo signal) and D10 (LED).
 
+The diagram below shows the recommended external servo supply. The lab prototype used the Arduino USB-supplied 5 V rail for the servo.
+
 ```text
 Arduino Uno                         HC-SR04
 5V ───────────────────────────────── VCC
@@ -37,7 +39,7 @@ Arduino GND ─────────────── LED cathode
 
 ## Power configuration
 
-The prototype uses USB-supplied 5 V power. For sustained operation, use a separate regulated 5 V servo supply sized for peak current, with a common ground. Keep the external supply's positive output separate from the Arduino USB 5 V rail. Disconnect power before changing connections. The LED requires an appropriately rated current-limiting resistor.
+The lab prototype used USB-supplied 5 V power. For sustained operation, use a separate regulated 5 V servo supply sized for peak current, with a common ground. Keep the external supply's positive output separate from the Arduino USB 5 V rail. Disconnect power before changing connections. The LED requires an appropriately rated current-limiting resistor.
 
 ## SG90 motor and gear-train model
 
