@@ -13,13 +13,86 @@ Arduino-based distance measurement and automatic actuator control using an HC-SR
 
 ![Ultrasonic sensor triggering SG90 servo motion](media/servo-demo.gif)
 
-The recordings show changing distance measurements in the Arduino Serial Monitor and servo actuation in response to proximity.
-
-https://github.com/user-attachments/assets/e4d45a0a-e5a8-46cd-8d24-b20eed447e45
+### Stage 1 — Ultrasonic distance measurement
 
 https://github.com/user-attachments/assets/d88a4629-8731-48d1-bf9b-9f0fc8aa0824
 
-[Download ultrasonic sensing (MP4)](media/ultrasonic-sensing.mp4?raw=true) · [Download servo actuation (MP4)](media/servo-actuation.mp4?raw=true)
+The initial configuration consists of an Arduino Uno and an HC-SR04 ultrasonic sensor, without a connected servomotor.
+
+Arduino sends a 10 µs trigger pulse to the sensor. A piezoelectric transducer converts electrical excitation into ultrasonic waves. These waves propagate through the air, reflect from an object and return to the receiving transducer, which converts mechanical vibrations into an electrical signal.
+
+Distance is calculated from the round-trip propagation time:
+
+$$
+d=\frac{vt}{2}
+$$
+
+Here, $d$ is distance, $v$ is the speed of sound (approximately 343 m/s at room temperature), and $t$ is the measured echo duration. The division by two accounts for the outward and return paths.
+
+| Distance | Calculated echo duration |
+| :--- | ---: |
+| 5 cm | 292 µs |
+| 10 cm | 583 µs |
+| 12 cm | 700 µs |
+| 20 cm | 1,166 µs |
+| 100 cm | 5,831 µs |
+
+The table contains theoretical values calculated using the assumed speed of sound. The Arduino converts the measured duration in microseconds to centimetres and sends the result to the Serial Monitor at 9600 baud.
+
+[Download ultrasonic sensing (MP4)](media/ultrasonic-sensing.mp4?raw=true)
+
+### Stage 2 — Electromechanical actuation and control
+
+https://github.com/user-attachments/assets/e4d45a0a-e5a8-46cd-8d24-b20eed447e45
+
+The configuration is extended with an SG90 microservo and its servo horn. An external LED provides a digital output. The distance measurements generated in Stage 1 become inputs to the actuator-control algorithm.
+
+The firmware implements two switching thresholds for valid echo measurements:
+
+$$
+\theta_{\mathrm{cmd}}=
+\begin{cases}
+90^\circ & d\leq10\,\mathrm{cm}\\
+0^\circ & d\geq12\,\mathrm{cm}\\
+\theta_{\mathrm{previous}} & 10\,\mathrm{cm}<d<12\,\mathrm{cm}
+\end{cases}
+$$
+
+The resulting hysteresis interval is
+
+$$
+\Delta d=12-10=2\,\mathrm{cm}.
+$$
+
+This reduces repeated switching when measurements fluctuate near the activation threshold. The firmware commands the LED on or off at the respective thresholds and retains the previous output state during an echo timeout.
+
+The servomotor converts electrical energy into mechanical rotation through electromagnetic interaction. Under a simplified motor and gear-train model, motor torque is proportional to current, and gear reduction increases output torque:
+
+$$
+\tau_m=k_t I_m
+$$
+
+$$
+\tau_{\mathrm{out}}\approx\eta G\tau_m
+$$
+
+Here, $k_t$ is the motor torque constant, $I_m$ is motor current, $G$ is the gear reduction ratio, and $\eta$ is transmission efficiency. An internal position-feedback mechanism regulates the shaft position.
+
+The commanded angular displacement between the two positions is
+
+$$
+\Delta\theta=90^\circ=\frac{\pi}{2}\,\mathrm{rad}.
+$$
+
+The nominal electrical supply is 5 V. Input power is
+
+$$
+P_{\mathrm{in}}=VI_{\mathrm{in}}=5I_{\mathrm{in}}.
+$$
+
+Motor current, actual output torque and angular accuracy were not measured.
+
+[Download servo actuation (MP4)](media/servo-actuation.mp4?raw=true)
 
 ## System architecture
 
@@ -38,13 +111,29 @@ flowchart LR
     class M,L output
 ```
 
-The HC-SR04 transmits an ultrasonic pulse and returns an electrical pulse whose duration represents the echo's round-trip travel time. At an assumed sound speed of approximately 343 m/s:
+### Physical and computational sequence
 
 ```text
-distance_cm = echo_duration_us × 0.0343 / 2
+Electrical excitation
+         ↓
+Piezoelectric transduction
+         ↓
+Acoustic wave propagation
+         ↓
+Reflection and echo detection
+         ↓
+Electrical signal acquisition
+         ↓
+Distance computation
+         ↓
+Threshold-based control logic
+         ↓
+Electromagnetic torque generation
+         ↓
+Gear transmission
+         ↓
+Mechanical angular displacement
 ```
-
-The Arduino measures the echo pulse duration, computes the distance and commands the servo position. The SG90 uses an internal position-feedback mechanism to drive the output shaft toward the commanded angle.
 
 ## Hardware configuration
 
@@ -80,8 +169,6 @@ A zero-duration echo measurement indicates a timeout, not an object at zero dist
 1. Open the sketch in Arduino IDE.
 2. Select **Arduino Uno** and the connected USB port.
 3. Upload the sketch and open Serial Monitor at **9600 baud**.
-
-The firmware implements 10 cm activation and 12 cm release thresholds, commanding servo positions of 90° and 0°, respectively. The previous output state is retained within the hysteresis interval and during echo timeouts.
 
 ## Verification
 
