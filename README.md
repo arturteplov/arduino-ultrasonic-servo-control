@@ -140,12 +140,11 @@ Mechanical rotation
 
 | Symptom | Investigation | Outcome |
 | :--- | :--- | :--- |
-| External LED did not illuminate | Replaced LED and resistor; retested the digital output. | LED operation restored after component substitution; individual root cause undetermined. |
-| Sensor repeatedly reported 0.0 cm | Substituted a second sensor; simplified the wiring to direct connections. | The fault persisted after sensor substitution. |
-| Missing echo pulses | Checked power, ground and signal pin assignments against the firmware. | Corrected connections; changing distance readings were restored. |
+| External LED did not illuminate | Replaced LED and resistor; retested the digital output. | LED operation restored after replacing the LED and resistor. |
+| Sensor repeatedly reported 0.0 cm | Substituted a second sensor; checked jumper connections against firmware pin assignments. | Sensor replacement did not resolve the issue. Correcting the jumper connections restored distance measurements. |
 | Servo integration | Distributed power and ground, connected the control signal and uploaded the servo-control sketch. | Observed servo movement corresponding to proximity. |
 
-A zero-duration echo measurement indicates a timeout, not an object at zero distance.
+`pulseIn()` returns `0` if no complete echo pulse is detected within 30 ms. This is a timeout, not a measurement of 0 cm. The firmware's `duration > 0` condition prevents a timeout from triggering the 90° servo command.
 
 ## Firmware
 
@@ -161,12 +160,10 @@ Observed: digital LED output, changing distance measurements and approximately 9
 
 **Further verification:** measurement accuracy, power consumption, switching repeatability, endurance and fault recovery.
 
-[Verification record and proposed test procedure](docs/verification.md)
+[Verification record](docs/verification.md)
 
-## Session notes
+## Acknowledgements
 
-Developed and tested at Fab Lab Heliópolis, São Paulo, in collaboration with Douglas, who contributed to circuit assembly, hardware integration and troubleshooting.
+Thanks to Fab Lab Heliópolis, São Paulo, for laboratory access and equipment, and to Douglas for his contributions to circuit assembly, hardware integration and troubleshooting.
 
 AI tools were used for programming, troubleshooting and translation.
-
-Thanks to Fab Lab Heliópolis for the laboratory access, equipment and technical guidance.
