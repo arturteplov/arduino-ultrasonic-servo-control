@@ -7,7 +7,7 @@
 
 **Lab:** Fab Lab Heliópolis, São Paulo, Brazil · 30 December 2026
 
-Arduino-based distance measurement and automatic actuator control using an HC-SR04 ultrasonic sensor and SG90 servomotor.
+Embedded control system integrating ultrasonic time-of-flight measurement, digital pulse timing and electromechanical actuation using an Arduino Uno, HC-SR04 ultrasonic sensor and SG90 servomotor. C++ firmware implements distance-dependent servo positioning, hysteresis and timeout handling.
 
 ## Demonstration
 
@@ -106,18 +106,22 @@ flowchart LR
 
 ### Physical and computational sequence
 
-```text
-Ultrasonic transmission and echo detection
-         ↓
-Electrical signal acquisition
-         ↓
-Distance calculation
-         ↓
-Threshold-based control logic
-         ↓
-Servo position command
-         ↓
-Mechanical rotation
+```mermaid
+flowchart TD
+    AC["<b>ACOUSTICS</b><br/>Ultrasonic propagation and reflection<br/>40 kHz (nominal) · v ≈ 343 m/s"]
+    TR["<b>PIEZOELECTRIC TRANSDUCTION</b><br/>Reflected sound → electrical signal<br/>HC-SR04 digital ECHO pulse"]
+    CP["<b>COMPUTATION</b><br/>Time-of-flight calculation<br/>d = vt / 2"]
+    CT["<b>CONTROL LOGIC</b><br/>d ≤ 10 cm → 90° · d ≥ 12 cm → 0°<br/>Between thresholds or timeout → retain previous command"]
+    EM["<b>ELECTROMECHANICS</b><br/>SG90 servo positioning<br/>Electrical energy → mechanical rotation"]
+    AC --> TR --> CP --> CT --> EM
+    classDef acoustic fill:#dceef5,stroke:#367888,color:#173746,stroke-width:1.2px
+    classDef compute fill:#d7ece9,stroke:#00878f,color:#163b3d,stroke-width:1.2px
+    classDef control fill:#dedff6,stroke:#7775b9,color:#3f3c77,stroke-width:1.2px
+    classDef motion fill:#fff0d5,stroke:#ad7e32,color:#563d18,stroke-width:1.2px
+    class AC,TR acoustic
+    class CP compute
+    class CT control
+    class EM motion
 ```
 
 ## Hardware configuration
@@ -164,6 +168,6 @@ Observed: digital LED output, changing distance measurements and approximately 9
 
 ## Acknowledgements
 
-Thanks to Fab Lab Heliópolis, São Paulo, for laboratory access and equipment, and to Douglas for his contributions to circuit assembly, hardware integration and troubleshooting.
+Thanks to Douglas at Fab Lab Heliópolis, São Paulo, for facilitating laboratory access, providing equipment and collaborating on circuit assembly, programming, hardware integration and troubleshooting.
 
 AI tools were used for programming, troubleshooting and translation.
