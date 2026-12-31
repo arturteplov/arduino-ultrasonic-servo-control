@@ -23,9 +23,9 @@ Arduino sends a 10 µs trigger pulse to the sensor. A piezoelectric transducer c
 
 Distance is calculated from the round-trip propagation time:
 
-$$
+```math
 d=\frac{vt}{2}
-$$
+```
 
 Here, $d$ is distance, $v$ is the speed of sound (approximately 343 m/s at room temperature), and $t$ is the measured echo duration. The division by two accounts for the outward and return paths.
 
@@ -49,46 +49,46 @@ The configuration is extended with an SG90 microservo and its servo horn. An ext
 
 The firmware implements two switching thresholds for valid echo measurements:
 
-$$
+```math
 \theta_{\mathrm{cmd}}=
 \begin{cases}
 90^\circ & d\leq10\,\mathrm{cm}\\
 0^\circ & d\geq12\,\mathrm{cm}\\
 \theta_{\mathrm{previous}} & 10\,\mathrm{cm}<d<12\,\mathrm{cm}
 \end{cases}
-$$
+```
 
 The resulting hysteresis interval is
 
-$$
+```math
 \Delta d=12-10=2\,\mathrm{cm}.
-$$
+```
 
 This reduces repeated switching when measurements fluctuate near the activation threshold. The firmware commands the LED on or off at the respective thresholds and retains the previous output state during an echo timeout.
 
 The servomotor converts electrical energy into mechanical rotation through electromagnetic interaction. Under a simplified motor and gear-train model, motor torque is proportional to current, and gear reduction increases output torque:
 
-$$
+```math
 \tau_m=k_t I_m
-$$
+```
 
-$$
+```math
 \tau_{\mathrm{out}}\approx\eta G\tau_m
-$$
+```
 
 Here, $k_t$ is the motor torque constant, $I_m$ is motor current, $G$ is the gear reduction ratio, and $\eta$ is transmission efficiency. An internal position-feedback mechanism regulates the shaft position.
 
 The commanded angular displacement between the two positions is
 
-$$
+```math
 \Delta\theta=90^\circ=\frac{\pi}{2}\,\mathrm{rad}.
-$$
+```
 
 The nominal electrical supply is 5 V. Input power is
 
-$$
+```math
 P_{\mathrm{in}}=VI_{\mathrm{in}}=5I_{\mathrm{in}}.
-$$
+```
 
 Motor current, actual output torque and angular accuracy were not measured.
 
