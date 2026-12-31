@@ -29,6 +29,12 @@ d=\frac{vt}{2}
 
 Here, $d$ is distance, $v$ is the speed of sound (approximately 343 m/s at room temperature), and $t$ is the measured echo duration. The division by two accounts for the outward and return paths.
 
+In the firmware, 343 m/s is expressed as 0.0343 cm/µs, and `duration` is the echo pulse duration in microseconds:
+
+```cpp
+float distance = duration * 0.0343 / 2.0;
+```
+
 | Distance | Calculated echo duration |
 | :--- | ---: |
 | 5 cm | 292 µs |
