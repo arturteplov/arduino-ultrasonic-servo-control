@@ -50,12 +50,7 @@ The configuration is extended with an SG90 microservo and its servo horn. An ext
 The firmware implements two switching thresholds for valid echo measurements:
 
 ```math
-\theta_{\mathrm{cmd}}=
-\begin{cases}
-90^\circ & d\leq10\,\mathrm{cm}\\
-0^\circ & d\geq12\,\mathrm{cm}\\
-\theta_{\mathrm{previous}} & 10\,\mathrm{cm}<d<12\,\mathrm{cm}
-\end{cases}
+\theta_{\mathrm{cmd}}=\begin{cases}90^\circ & d\leq 10\text{ cm}\\0^\circ & d\geq 12\text{ cm}\\\theta_{\mathrm{previous}} & 10\text{ cm}<d<12\text{ cm}\end{cases}
 ```
 
 The resulting hysteresis interval is
