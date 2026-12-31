@@ -16,25 +16,21 @@
 
 The photograph records the lab arrangement. The pin mapping in the saved sketch is D7 (TRIG), D6 (ECHO), D9 (servo signal) and D10 (LED).
 
-The diagram below shows the recommended external servo supply. The lab prototype used the Arduino USB-supplied 5 V rail for the servo.
+The diagram shows the logical connections used in the lab. The breadboard distributed power to the sensor and servo.
 
 ```text
-Arduino Uno                         HC-SR04
-5V ───────────────────────────────── VCC
-GND ──────────────────────────────── GND
-D7 ───────────────────────────────── TRIG
-D6 ───────────────────────────────── ECHO
-
-Arduino Uno                         SG90
-D9 ───────────────────────────────── Orange (signal)
-GND ────────────────────┬─────────── Brown (ground)
-                       │
-External 5V supply     │
-GND ───────────────────┘
-+5V ──────────────────────────────── Red (power)
-
-Arduino D10 ── Resistor ── LED anode
-Arduino GND ─────────────── LED cathode
+Arduino Uno (USB-powered)
+    │
+    ├── 5 V ─────┬── HC-SR04 VCC
+    │            └── SG90 red (power)
+    │
+    ├── GND ─────┬── HC-SR04 GND
+    │            └── SG90 brown (ground)
+    │
+    ├── D7 ───────── HC-SR04 TRIG
+    ├── D6 ───────── HC-SR04 ECHO
+    ├── D9 ───────── SG90 orange (signal)
+    └── D10 ──────── Resistor → LED → GND
 ```
 
 ## Power configuration
@@ -55,4 +51,4 @@ The servomotor converts electrical energy into mechanical rotation through elect
 
 Here, $k_t$ is the motor torque constant, $I_m$ is motor current, $G$ is the gear reduction ratio, and $\eta$ is transmission efficiency. An internal position-feedback mechanism regulates the shaft position.
 
-This simplified model describes the actuator's physical principles. Motor current, torque constant, gear ratio, transmission efficiency and output torque were not measured during the lab session.
+Motor current, torque constant, gear ratio, transmission efficiency and output torque were not measured during the lab session.
